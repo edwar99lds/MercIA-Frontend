@@ -1,0 +1,78 @@
+<div class="app">
+
+  <!-- HEADER -->
+
+  <div class="header">
+
+    <img
+      src="assets/logo.svg"
+      alt="Mercaldas Logo">
+
+    <h1>MercIA</h1>
+
+    <p>Asistente Inteligente de Mercaldas</p>
+
+  </div>
+
+  <!-- CHAT -->
+
+  <div class="chat">
+
+    <div
+      *ngFor="let mensaje of mensajes; trackBy: trackByIndex"
+      class="fila-mensaje"
+      [ngClass]="mensaje.tipo">
+
+      <!-- AVATAR MERCIA -->
+
+      <div
+        class="avatar"
+        *ngIf="mensaje.tipo === 'bot'">
+
+        🤖
+
+      </div>
+
+      <!-- BURBUJA -->
+
+      <div
+        class="burbuja"
+        [ngClass]="mensaje.tipo">
+
+        {{ mensaje.texto }}
+
+      </div>
+
+      <!-- AVATAR USUARIO -->
+
+      <div
+        class="avatar usuario"
+        *ngIf="mensaje.tipo === 'user'">
+
+        👤
+
+      </div>
+
+    </div>
+    <hr>
+
+  </div>
+
+  <!-- INPUT -->
+
+  <div class="input-container">
+
+    <input
+      [(ngModel)]="pregunta"
+      (keyup.enter)="enviar()"
+      placeholder="Pregúntame sobre inventarios, promociones o sedes..." />
+
+    <button (click)="enviar()">
+
+      ➤
+
+    </button>
+
+  </div>
+
+</div>
